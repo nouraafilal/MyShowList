@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منظم الأنمي والدراما</title>
+    <style>
+        body { font-family: sans-serif; background-color: #f4f4f9; padding: 20px; text-align: center; }
+        .card { background: white; padding: 15px; margin: 10px auto; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); max-width: 400px; display: flex; justify-content: space-between; align-items: center; }
+        .btn-plus { background-color: #28a745; color: white; border: none; padding: 10px 15px; border-radius: 5px; font-size: 18px; cursor: pointer; }
+        .category { font-size: 12px; color: #666; display: block; }
+        form { margin-bottom: 20px; }
+        input, select { padding: 10px; margin: 5px; border-radius: 5px; border: 1px solid #ddd; }
+    </style>
+</head>
+<body>
+    <h1>🎬 منظّم المحتوى الخاص بي</h1>
+    
+    <form action="/add" method="post">
+        <input type="text" name="name" placeholder="اسم الأنمي أو الدراما" required>
+        <select name="category">
+            <option value="أنمي">أنمي</option>
+            <option value="دراما كورية">دراما كورية</option>
+            <option value="أجنبي">أجنبي</option>
+        </select>
+        <button type="submit" style="padding: 10px;">إضافة</button>
+    </form>
+
+    <div>
+        {% for item in items %}
+        <div class="card">
+            <div style="text-align: right;">
+                <strong>{{ item.name }}</strong>
+                <span class="category">{{ item.category }}</span>
+            </div>
+            <div>
+                <span>الحلقة: {{ item.episode }}</span>
+                <a href="/plus/{{ loop.index0 }}"><button class="btn-plus">+</button></a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</html>
